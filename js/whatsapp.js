@@ -7,7 +7,7 @@ import { calc, fmtSold } from './calc.js';
 export function reportText(k) {
   const d = store.S.days[k], t = calc(d), P = store.S.prof || {};
   const n = v => Math.round(v).toLocaleString('id-ID');
-  const lines = [
+  return [
     'Nama : ' + '_' + (P.nama || '-') + '_',
     'Shift : ' + (P.shift || '-'),
     'Lokasi : ' + (P.lokasi || '-'),
@@ -15,16 +15,8 @@ export function reportText(k) {
     'JUMLAH UANG SETORAN',
     'Tunai : ' + n(t.tunai),
     'QRIS : ' + n(t.qris),
-    'Jumlah : ' + '_' + n(t.tunai + t.qris) + '_'
-  ];
-  if (t.needs > 0) {
-    lines.push('Kebutuhan : ' + n(t.needs));
-    for (const x of (d.needs || [])) {
-      if (x.name || x.amt)
-        lines.push('- ' + (x.name || 'Kebutuhan') + ' : ' + n(+x.amt || 0));
-    }
-  }
-  return lines.join('\n');
+    'Jumlah : ' + '_' + n(t.exp) + '_'
+  ].join('\n');
 }
 
 export function sendWhatsApp(k) {
