@@ -237,7 +237,7 @@ function reportText(k) {
     'Shift : ' + (P.shift || '-'),
     'Lokasi : ' + (P.lokasi || '-'),
     'Terjual : ' + t.sold,
-    '*JUMLAH UANG SETORAN*',
+    'JUMLAH UANG SETORAN',
     'Tunai : ' + n(t.tunai),
     'QRIS : ' + n(t.qris),
     'Jumlah : ' + '_' + n(t.exp) + '_'
