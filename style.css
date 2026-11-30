@@ -220,6 +220,8 @@ nav button.on {
 .mo .c {
   width:100%;
   max-width:420px;
+  max-height:85vh;
+  overflow-y:auto;
   margin:0;
 }
 
