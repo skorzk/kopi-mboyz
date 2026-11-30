@@ -15,10 +15,10 @@ export const uid = () => Math.random().toString(36).slice(2, 9);
 
 export const fmt = n => 'Rp ' + (Math.round(n) || 0).toLocaleString('id-ID');
 
-export const today = () => {
-  const d = new Date();
-  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-};
+export const fmtDate = (d = new Date()) =>
+  d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+
+export const today = () => fmtDate(new Date());
 
 // Kecilkan foto bukti QRIS (maks 900px, JPEG) supaya hemat penyimpanan.
 export function shrink(f) {

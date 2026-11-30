@@ -1,6 +1,6 @@
 // ===== STATE APLIKASI =====
-import { MENU_AWAL } from './config.js';
-import { today } from './utils.js';
+import { MENU_AWAL, BATAS_RIWAYAT_HARI } from './config.js';
+import { fmtDate, today } from './utils.js';
 
 function createInitialData() {
   return {
@@ -37,3 +37,21 @@ export const D = (k = store.cur) => {
     d.needs = [];
   return d;
 };
+
+// Hapus riwayat yang lebih tua dari batas hari (default 7 hari).
+export function pruneOldDays(maxDays = BATAS_RIWAYAT_HARI, now = new Date()) {
+  const d = new Date(now);
+  d.setHours(0, 0, 0, 0);
+  d.setDate(d.getDate() - maxDays);
+  const cutoff = fmtDate(d);
+  let changed = false;
+  for (const k of Object.keys(store.S.days)) {
+    if (/^\d{4}-\d{2}-\d{2}$/.test(k) && k < cutoff) {
+      delete store.S.days[k];
+      changed = true;
+    }
+  }
+  if (store.cur < cutoff)
+    store.cur = fmtDate(now);
+  return changed;
+}

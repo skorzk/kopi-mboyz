@@ -84,7 +84,7 @@ function viewR0() {
     const d = S.days[k];
     return d.cups || d.pays.length || Object.keys(d.sales).length || (d.needs && d.needs.length);
   }).sort().reverse();
-  return `${ head('Riwayat') }${ ks.map(k => {
+  return `${ head('Riwayat') }<div class="mut" style="margin-bottom:8px">Data lebih dari 7 hari otomatis dihapus.</div>${ ks.map(k => {
     const t = calc(S.days[k]);
     return `<div class="c"><div class="r"><b>${ k }</b><button class="g" data-a="delday" data-id="${ k }">Hapus</button></div>
 <div class="mut">Terjual ${ fmtSold(t) } · sisa cup ${ t.sisa }</div><div class="r"><span>Total</span><b>${ fmt(t.exp) }</b></div><div class="r"><span>QRIS / Tunai</span><span>${ fmt(t.qris) } / ${ fmt(t.tunai) }</span></div>

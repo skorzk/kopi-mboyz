@@ -1,5 +1,5 @@
 // ===== RENDER & EVENT =====
-import { store, D } from './state.js';
+import { store, D, pruneOldDays } from './state.js';
 import { $, uid, today, shrink } from './utils.js';
 import { save } from './db.js';
 import { backup, restoreBackup } from './backup.js';
@@ -28,6 +28,13 @@ export function render() {
 
 // Semua tombol (yang punya data-a / data-t) & input (data-c) ditangani di sini.
 export function bindEvents() {
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && pruneOldDays()) {
+      save(store.S);
+      render();
+    }
+  });
+
   document.addEventListener('click', e => {
     const t = e.target.closest('[data-t],[data-a]');
     if (!t)

@@ -14,3 +14,6 @@ export const NAMA_DB = 'kasirkopi';
 // Nomor tujuan WhatsApp. Kosongkan untuk memilih kontak sendiri,
 // atau isi format internasional tanpa + (contoh: '6281234567890').
 export const NOMOR_WA = '';
+
+// Batas simpan riwayat harian (hari). Data lebih lama dari ini otomatis dihapus.
+export const BATAS_RIWAYAT_HARI = 7;
