@@ -1,32 +1,10 @@
 // ===== RENDER & EVENT =====
-import { store, D, pruneOldDays, getTheme, setTheme } from './state.js';
+import { store, D, pruneOldDays } from './state.js';
 import { $, uid, today, shrink } from './utils.js';
 import { save } from './db.js';
 import { backup, restoreBackup } from './backup.js';
 import { sendWhatsApp } from './whatsapp.js';
 import { viewH, viewM, viewR, viewNeeds } from './views.js';
-
-// Theme toggle functionality
-function applyTheme(theme) {
-  const root = document.documentElement;
-  if (theme === 'dark') {
-    root.setAttribute('data-theme', 'dark');
-    document.getElementById('theme-toggle').classList.add('on');
-  } else if (theme === 'light') {
-    root.removeAttribute('data-theme');
-    document.getElementById('theme-toggle').classList.remove('on');
-  } else {
-    root.removeAttribute('data-theme');
-    document.getElementById('theme-toggle').classList.remove('on');
-  }
-}
-
-function toggleTheme() {
-  const current = getTheme();
-  const next = current === 'dark' ? 'light' : 'dark';
-  setTheme(next);
-  applyTheme(next);
-}
 
 let timerRender = null;
 
@@ -43,8 +21,6 @@ export function render() {
   $('#app').innerHTML = tab === 'h' ? viewH() : tab === 'm' ? viewM() : viewR();
   document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.t === tab));
   const nf = $( '#nf' );
-  // Apply initial theme
-  applyTheme(store.theme);
   if (nf && nf.style.display === 'flex')
     $('#nfc').innerHTML = viewNeeds();
   scrollTo(0, y);
@@ -63,12 +39,6 @@ export function bindEvents() {
     const t = e.target.closest('[data-t],[data-a]');
     if (!t)
       return;
-    
-    // Theme toggle
-    if (t.id === 'theme-toggle') {
-      toggleTheme();
-      return;
-    }
     
     if (t.dataset.t) {
       store.tab = t.dataset.t;

@@ -10,17 +10,11 @@ function createInitialData() {
   };
 }
 
-// Tema: 'light' = terang, 'dark' = gelap, null = ikuti sistem
-export const getTheme = () => localStorage.getItem('theme');
-export const setTheme = (t) => localStorage.setItem('theme', t || '');
-
 // Data utama aplikasi (disimpan ke IndexedDB oleh save())
 export const store = {
   S: createInitialData(),
   cur: today(),   // tanggal yang sedang dibuka
-  tab: 'h',       // tab aktif: h = Hari ini, m = Menu, r = Riwayat
-  get theme() { return getTheme() || null; },
-  set theme(v) { setTheme(v); }
+  tab: 'h'        // tab aktif: h = Hari ini, m = Menu, r = Riwayat
 };
 
 // Pastikan struktur data lengkap saat dimuat atau dipulihkan dari cadangan.
