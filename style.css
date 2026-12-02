@@ -355,6 +355,7 @@ label.l {
 .history-row .wa-btn {
   flex: 0 0 auto;
   width: 44px;
+  height: 44px;
 }
 
 .flex-center {
