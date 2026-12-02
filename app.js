@@ -6,7 +6,7 @@
    - js/db.js       : Simpan & muat data (IndexedDB)
    - js/calc.js     : Rumus hitungan cup & uang
    - js/whatsapp.js : Format & kirim laporan WhatsApp
-   - js/backup.js   : Unduh & pulihkan file cadangan JSON
+   - js/whatsapp.js : Format & kirim laporan WhatsApp
    - js/views.js    : Tampilan tiap tab (Hari ini, Menu, Riwayat)
    - js/events.js   : Penanganan klik tombol & input
    - js/utils.js    : Alat bantu (format rupiah, tanggal, kompres foto)

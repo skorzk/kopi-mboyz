@@ -352,6 +352,11 @@ label.l {
   text-align: center;
 }
 
+.history-row .wa-btn {
+  flex: 0 0 auto;
+  width: 44px;
+}
+
 .flex-center {
   display: flex;
   align-items: center;

@@ -11,7 +11,6 @@
 | js/db.js | Simpan & baca database IndexedDB | ubah penyimpanan |
 | js/calc.js | Rumus hitungan penjualan, sisa cup, tunai | ubah rumus hitungan |
 | js/whatsapp.js | Format & kirim laporan WhatsApp (`reportText`) | ubah teks WhatsApp |
-| js/backup.js | Ekspor & impor file cadangan `.json` | ubah format cadangan |
 | js/views.js | Tampilan HTML per tab (`head`, `viewH`, `viewM`, `viewR`) | ubah tampilan/tombol |
 | js/events.js | Penanganan klik tombol, input, dan render layar | tambah aksi tombol/input |
 | js/utils.js | Alat bantu (`$`, `esc`, `uid`, `fmt`, `today`, `shrink`) | jarang |
@@ -36,4 +35,4 @@ Jangan klik ganda `index.html` (ES module dan mode offline butuh server HTTP). J
 `python3 -m http.server 8000` lalu buka http://localhost:8000
 
 ## Data
-Disimpan di IndexedDB browser (database `kasirkopi`). Pakai tab Riwayat > Unduh file cadangan.
+Disimpan di IndexedDB browser (database `kasirkopi`).

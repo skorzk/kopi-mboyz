@@ -2,7 +2,6 @@
 import { store, D, pruneOldDays } from './state.js';
 import { $, uid, today, shrink } from './utils.js';
 import { save } from './db.js';
-import { backup, restoreBackup } from './backup.js';
 import { sendWhatsApp } from './whatsapp.js';
 import { viewH, viewM, viewR, viewNeeds } from './views.js';
 
@@ -58,10 +57,6 @@ export function bindEvents() {
       $('#ov').style.display = 'none';
       return;
     }
-    if (a === 'exp') {
-      backup();
-      return;
-    }
     if (a === 'wa') {
       sendWhatsApp(id);
       return;
@@ -98,10 +93,7 @@ export function bindEvents() {
       $('#nf').style.display = 'none';
       return;
     }
-    if (a === 'impick') {
-      $('#imp').click();
-      return;
-    }
+    
     if (a === 'view') {
       const pay = d.pays.find(p => p.id === id);
       if (pay) {
@@ -169,7 +161,7 @@ export function bindEvents() {
   });
 
   // Semua isian (input) yang punya data-c ditangani di sini:
-  // tanggal, jumlah cup, nominal QRIS, nama/harga menu, upload foto, impor cadangan.
+  // tanggal, jumlah cup, nominal QRIS, nama/harga menu, upload foto.
   document.addEventListener('change', async e => {
     const t = e.target, c = t.dataset.c, id = t.dataset.id;
     if (!c)
@@ -199,9 +191,6 @@ export function bindEvents() {
     } else if (c === 'namt') {
       const x = d.needs.find(n => n.id === id);
       if (x) x.amt = Math.max(0, +t.value || 0);
-    } else if (c === 'imp' && t.files[0]) {
-      await restoreBackup(t.files[0]);
-      t.value = '';
     } else if (c === 'file' && t.files[0]) {
       const img = await shrink(t.files[0]);
       d.pays.push({
