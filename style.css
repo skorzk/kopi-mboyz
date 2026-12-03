@@ -278,11 +278,44 @@ nav button.on {
 
 /* ----- FOTO BUKTI, POPUP ----- */
 .th {
-  width:64px;
-  height:64px;
+  width:84px;
+  height:94px;
+  flex-shrink:0;
   object-fit:cover;
   border-radius:8px;
   border:1px solid var(--bd);
+  cursor:pointer;
+}
+
+.qris-item {
+  align-items:stretch;
+  gap:10px;
+  margin:10px 0;
+}
+
+.qris-fields {
+  flex:1;
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+
+.qris-fields input,
+.qris-note-row button {
+  min-height:44px;
+}
+
+.qris-note-row {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:6px;
+}
+
+.qris-note-row button {
+  width:100%;
+  min-width:0;
+  padding:9px 8px;
 }
 
 #ov {
@@ -354,8 +387,9 @@ label.l {
 
 .history-row .wa-btn {
   flex: 0 0 auto;
-  width: 44px;
-  height: 44px;
+  align-self: stretch;
+  width: 40px;
+  padding: 0;
 }
 
 .flex-center {
@@ -365,11 +399,12 @@ label.l {
 }
 
 .w-100 { width: 100%; }
+.d-none { display: none; }
 
 /* ===== MOBILE OPTIMIZED (R-03) ===== */
 @media (pointer: coarse) {
   /* Semua tombol minimal 44px tap target */
-  button, button * {
+  button {
     min-height: 44px;
     min-width: 44px;
   }
